@@ -1,0 +1,19 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SellerController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\OrderItemController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\WishListController;
+use App\Http\Controllers\Admin\ProductController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dasboard');
+
