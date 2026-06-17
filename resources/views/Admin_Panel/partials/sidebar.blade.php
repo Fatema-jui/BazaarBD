@@ -26,7 +26,7 @@
             <i class="bi bi-shop"></i> Sellers
         </a>
 
-        <a href="#" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+        <a href="{{route('category.list')}}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
             <i class="bi bi-tags"></i> Categories
         </a>
 

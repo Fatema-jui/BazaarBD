@@ -17,3 +17,7 @@ Route::get('/', function () {
 
 Route::get('admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dasboard');
 
+//Category Route
+Route::get('/category',[CategoryController::class,'categoryIndex'])->name('category.list');
+Route::get('/category_form',[CategoryController::class,'categoryForm'])->name('category.form');
+
