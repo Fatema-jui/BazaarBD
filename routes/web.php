@@ -1,5 +1,10 @@
 <?php
+//Website Controller
+use App\Http\Controllers\Frontend\WebsiteController;
+use App\Http\Controllers\Frontend\WebAuthController;
 
+
+//Admin Panel
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -10,12 +15,20 @@ use App\Http\Controllers\Admin\OrderItemController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\WishListController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Frontend\AuthController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+//Website Route
+Route::get('/website',[WebsiteController::class,'websiteIndex'])->name('website');
+//Registration and Login
+Route::get('/register',[WebAuthController::class,'register'])->name('register'); 
+Route::get('/login',[WebAuthController::class,'login'])->name('login');
+
+//Admin panel
 //Dashboard
-Route::get('admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dashboard');
+Route::get('/admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dashboard');
 
 //Category Route
 Route::get('/category',[CategoryController::class,'categoryIndex'])->name('category.list');

@@ -9,22 +9,22 @@
             @csrf
 
             <div class="form-group mt-2">
-                <label for="name">Name:</label>
+                <label for="name" class="form-label">Name:</label>
                 <input name="name" type="text" class="form-control" id="name" placeholder="Enter Name..">
             </div>
 
             <div class="form-group mt-2">
-                <label for="description">Description:</label>
+                <label for="description" class="form-label">Description:</label>
                 <input name="description" type="text" class="form-control" id="description" placeholder="Enter description..">
             </div>
 
             <div class="form-group mt-2">
-                <label for="image">Image:</label>
+                <label for="image" class="form-label">Image:</label>
                 <input name="image" type="file" id="image" class="form-control">
             </div>
 
             <div class="form-group mt-2">
-                <label for="status">Status:</label>
+                <label for="status" class="form-label">Status:</label>
                 <select name="status" id="status" class="form-control">
                     <option value="">--select status--</option>
                     <option value="active">Active</option>
