@@ -14,10 +14,10 @@ use App\Http\Controllers\Admin\ProductController;
 Route::get('/', function () {
     return view('welcome');
 });
-
-Route::get('admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dasboard');
+//Dashboard
+Route::get('admin/dashboard',[AdminDashboardController::class,'dashboardIndex'])->name('admin.dashboard');
 
 //Category Route
 Route::get('/category',[CategoryController::class,'categoryIndex'])->name('category.list');
 Route::get('/category_form',[CategoryController::class,'categoryForm'])->name('category.form');
-
+Route::post('/category/store',[CategoryController::class,'categoryStore'])->name('category.store');

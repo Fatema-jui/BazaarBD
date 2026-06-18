@@ -50,7 +50,7 @@
             <div class="d-flex align-items-center justify-content-between">
                 <div>
                     <div class="stat-label">Monthly Sales</div>
-                    <div class="stat-value">৳0</div>
+                    <div class="stat-value">BDT 0</div>
                 </div>
                 <div class="stat-icon bg-danger bg-opacity-10">
                     <i class="bi bi-coin text-danger"></i>
