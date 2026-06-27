@@ -31,7 +31,7 @@
                     </div>
                 @endif
 
-                <form action="#" method="POST">
+                <form action="{{route('login.store')}}" method="POST">
                     @csrf
 
                     <div class="mb-3">

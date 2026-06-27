@@ -1,14 +1,20 @@
-<nav class="navbar">
+<nav class="navbar navbar-expand-lg navbar-dark py-2" style="background-color: #1e2a38;">
     <div class="container">
-        <div class="d-flex align-items-center justify-content-between w-100">
 
-            {{-- Brand --}}
-            <a class="navbar-brand" href="{{ url('/') }}">
-                <i class="bi bi-bag-heart-fill me-1"></i>BazaarBD
-            </a>
+        {{-- Brand --}}
+        <a class="navbar-brand fw-bold text-white" href="{{ route('website') }}" style="color:white;">
+            <i class="bi bi-bag-heart-fill  me-1"></i>BazaarBD
+        </a>
+
+        {{-- Mobile Toggle --}}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
 
             {{-- Search --}}
-            <form action="#" method="GET" class="search-form mx-3 d-none d-md-flex">
+            <form action="#" method="GET" class="d-flex mx-auto">
                 <div class="input-group">
                     <input type="text" name="q" class="form-control" placeholder="Search products...">
                     <button type="submit" class="btn btn-primary">
@@ -17,42 +23,45 @@
                 </div>
             </form>
 
-            {{-- Icons --}}
-            <div class="d-flex align-items-center">
+            {{-- Icons + Auth --}}
+            <div class="d-flex gap-2 align-items-center ms-3">
 
-                <a href="#" class="nav-icon-link">
+                <a href="#" class="btn btn-outline-light btn-sm">
                     <i class="bi bi-heart"></i>
                 </a>
 
-                <a href="#" class="nav-icon-link">
+                <a href="#" class="btn btn-outline-light btn-sm">
                     <i class="bi bi-cart3"></i>
                     <span class="badge bg-danger rounded-pill">0</span>
                 </a>
 
                 @auth
-                    <div class="dropdown ms-3">
-                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
-                            <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white rounded-circle"
-                                  style="width:34px;height:34px;font-size:13px;">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                            </span>
-                        </a>
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                            {{ auth()->user()->name }}
+                        </button>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="#">My Profile</a></li>
-                            <li><a class="dropdown-item" href="#">My Orders</a></li>
-                            <li><a class="dropdown-item" href="#">Wishlist</a></li>
-                            <li><hr class="dropdown-divider"></li>
+                            <li style="border-bottom: 1px solid #d1d5db;">
+                                <a class="dropdown-item" href="#">My Profile</a>
+                            </li>
+                            <li style="border-bottom: 1px solid #d1d5db;">
+                                <a class="dropdown-item" href="#">My Orders</a>
+                            </li>
                             <li>
-                                <form action="#" method="POST">
-                                    @csrf
-                                    <button type="submit" class="dropdown-item text-danger">Logout</button>
-                                </form>
+                                <a class="dropdown-item" href="#">Wishlist</a>
                             </li>
                         </ul>
                     </div>
+
+                    <a href="#" class="btn btn-outline-light btn-sm"
+                       onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
+                    <form id="logout-form" action="{{route('logout')}}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+
                 @else
-                    <a href="{{route('login')}}" class="btn btn-outline-primary btn-sm ms-3">Login</a>
-                    <a href="{{route('register')}}" class="btn btn-primary btn-sm ms-2">Register</a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Login</a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-light btn-sm">Register</a>
                 @endauth
 
             </div>

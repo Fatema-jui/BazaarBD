@@ -33,6 +33,7 @@
             font-weight: 700;
             font-size: 22px;
             color: #185FA5 !important;
+            color: white !important;
         }
 
         .search-form {

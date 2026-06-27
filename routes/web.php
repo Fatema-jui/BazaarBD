@@ -2,6 +2,7 @@
 //Website Controller
 use App\Http\Controllers\Frontend\WebsiteController;
 use App\Http\Controllers\Frontend\WebAuthController;
+use App\Http\Controllers\Frontend\WebSellerController;
 
 
 //Admin Panel
@@ -23,8 +24,14 @@ Route::get('/', function () {
 //Website Route
 Route::get('/website',[WebsiteController::class,'websiteIndex'])->name('website');
 //Registration and Login
-Route::get('/register',[WebAuthController::class,'register'])->name('register'); 
+Route::get('/register',[WebAuthController::class,'register'])->name('register');
+Route::post('register-store',[WebAuthController::class,'registerStore'])->name('register.store') ;
 Route::get('/login',[WebAuthController::class,'login'])->name('login');
+Route::post('/login-store',[WebAuthController::class,'loginStore'])->name('login.store');
+Route::post('/logoout',[WebAuthController::class,'logout'])->name('logout');
+
+//seller route
+Route::get('/seller_registration',[WebSellerController::class,'sellerRegistration'])->name('seller.registration');
 
 //Admin panel
 //Dashboard
