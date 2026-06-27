@@ -5,10 +5,10 @@
 <div class="row justify-content-center">
     <div class="col-md-7">
         
-        <div class="card-border-0 shadaw-sm">
+        <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
                 <div class="text-center mb-4">
-                    <i class="bi bi-shop fs-2 text-success"></i>
+                    <i class="bi bi-shop fs-2 text-primary"></i>
                     <h4 class="fw-bold mt-22 mb-0">Become a Seller</h4>
                     <p class="text-muted small">Register your shop on BazaarBD</p>
                 </div>
@@ -23,7 +23,7 @@
                 </div>
               @endif
               
-              <form action="route{{registration.submit}}" method="POST">
+              <form action="#" method="POST">
                 @csrf 
                 <h6 class="fw-semibold mb-3 text-muted">Personal Information</h6>
                 <div class="row">
@@ -48,7 +48,7 @@
                         <input name="password" type="password" class="form-control" placeholder="Enter password..">
                     </div>
 
-                    <div class="mb-3">
+                    <div class="col-md-6 mb-3">
                             <label for="confirm_password" class="form-label">Confirm_Password:</label>
                             <input name="confirm_password" type="password" class="form-control" placeholder="Confirm Password..">
                         
@@ -74,7 +74,7 @@
 
                 </div>
 
-                <button type="submit" class="btn btn-success w-100">Submit Application</button>
+                <button type="submit" class="btn btn-primary w-100">Submit Application</button>
               </form>
 
               <p class="text-center text-muted small mt-3 mb-0">

@@ -28,7 +28,7 @@ Route::get('/register',[WebAuthController::class,'register'])->name('register');
 Route::post('register-store',[WebAuthController::class,'registerStore'])->name('register.store') ;
 Route::get('/login',[WebAuthController::class,'login'])->name('login');
 Route::post('/login-store',[WebAuthController::class,'loginStore'])->name('login.store');
-Route::post('/logoout',[WebAuthController::class,'logout'])->name('logout');
+Route::post('/logout',[WebAuthController::class,'logout'])->name('logout');
 
 //seller route
 Route::get('/seller_registration',[WebSellerController::class,'sellerRegistration'])->name('seller.registration');
